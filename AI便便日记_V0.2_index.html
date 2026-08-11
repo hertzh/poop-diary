@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>AI便便日记 V0.2</title>
+<style>body{font-family:Arial,"Microsoft YaHei";background:#f5f2ea;padding:15px}.card{background:white;border-radius:15px;padding:15px;margin:12px 0}button{width:100%;padding:14px;background:#65b86b;color:white;border:0;border-radius:10px;font-size:18px}label{display:block;padding:8px;background:#fafafa;margin:5px}</style></head>
+<body>
+<h1>💩 AI便便日记</h1>
+<div class="card"><h3>形态</h3><div id="shape"></div></div>
+<div class="card"><h3>前后变化</h3><select id="change"><option>没有变化</option><option>有变化</option></select><p>开始</p><input id="start" value="🍌熟香蕉"><p>结束</p><input id="end" value="🍦冰淇淋"></div>
+<div class="card"><h3>颜色</h3><input id="color" value="🟤巧克力色"><h3>感受</h3><input id="feel" value="😊顺畅"><h3>出血</h3><input id="blood" value="没有"></div>
+<div class="card"><h3>生活因素</h3><textarea id="food" placeholder="昨天吃了什么"></textarea><input id="sport" value="运动"><input id="sleep" value="睡眠"><input id="stress" value="压力"></div>
+<div class="card"><textarea id="note" placeholder="备注"></textarea><button onclick="save()">保存并分析</button></div>
+<div class="card"><h3>🤖AI观察</h3><div id="ai"></div></div>
+<div class="card"><h3>📖历史记录</h3><div id="history"></div></div>
+<script>
+let arr=["🪨小石子","🥜花生串","🍌熟香蕉","🌭香肠","🍿软块","🍦冰淇淋","💧汤水"];
+shape.innerHTML=arr.map(x=>`<label><input type=radio name=s value="${x}">${x}</label>`).join("");
+function save(){let s=document.querySelector('input[name=s]:checked');let d={time:new Date().toLocaleString(),shape:s?s.value:"未选",change:change.value,start:start.value,end:end.value,color:color.value,feel:feel.value,blood:blood.value,food:food.value,sport:sport.value,sleep:sleep.value,stress:stress.value,note:note.value};let a=JSON.parse(localStorage.poop||"[]");a.unshift(d);localStorage.poop=JSON.stringify(a);ai.innerHTML="今日观察：已记录排便变化，将结合饮食、运动、睡眠持续分析。";show()}
+function show(){history.innerHTML=(JSON.parse(localStorage.poop||"[]")).map(x=>x.time+"<br>💩"+x.shape+" 🎨"+x.color+"<hr>").join("")}show()
+</script></body></html>
